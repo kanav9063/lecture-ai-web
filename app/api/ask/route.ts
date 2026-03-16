@@ -1,7 +1,9 @@
 import { NextRequest } from "next/server";
 import OpenAI from "openai";
 
-const openai = new OpenAI();
+function getClient() {
+  return new OpenAI();
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -19,7 +21,7 @@ export async function POST(req: NextRequest) {
       ? "...\n" + transcript.slice(-10000)
       : transcript;
 
-    const stream = await openai.chat.completions.create({
+    const stream = await getClient().chat.completions.create({
       model: "gpt-4o-mini",
       stream: true,
       messages: [
